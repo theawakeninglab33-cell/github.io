@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Authorization — Awakening Labs</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1218; color: #e6ebf2; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  .box { background: #161b24; border: 1px solid #2a3342; border-radius: 16px; padding: 36px; max-width: 540px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  p { color: #8b97a8; font-size: 14px; }
+  .code { background: #0a0d12; border: 1px solid #2a3342; border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 12px; word-break: break-all; margin: 18px 0; color: #9fd49f; }
+  button { background: #1d3a5f; border: 1px solid #4f8cff; color: #e6ebf2; padding: 11px 22px; border-radius: 9px; cursor: pointer; font-size: 14px; }
+  .ok { color: #2ecc71; font-size: 13px; margin-top: 10px; display: none; }
+  .err { color: #e74c3c; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>✅ TikTok authorization received</h1>
+  <p id="msg">Copy the authorization code below and paste it into the Awakening Labs panel to finish connecting your account.</p>
+  <div class="code" id="code">…</div>
+  <button onclick="copyCode()">📋 Copy code</button>
+  <div class="ok" id="okmsg">Copied! Return to the panel and paste it.</div>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const err = params.get('error');
+  const el = document.getElementById('code');
+  if (code) { el.textContent = code; }
+  else if (err) {
+    el.textContent = err + ': ' + (params.get('error_description') || '');
+    el.classList.add('err');
+    document.getElementById('msg').textContent = 'Authorization was not completed.';
+  } else { el.textContent = 'No authorization code in URL.'; }
+  function copyCode() {
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      document.getElementById('okmsg').style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
